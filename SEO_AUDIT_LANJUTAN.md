@@ -10,7 +10,7 @@ Cakupan: source repository `main` dan halaman HTML portofolio yang tersimpan di 
 - 14 gambar memiliki atribut alt; tidak ditemukan gambar tanpa alt pada source yang diperiksa.
 - Semua tautan fragmen internal yang ditemukan (`#profil`, `#karya`, `#keahlian`, `#sistem`, `#folder-tools`, `#kontak`) memiliki target ID di source.
 - Source halaman menautkan 19 path aplikasi internal: `/jasa`, `/denah`, `/properti`, `/musik`, `/rumus`, `/sholat`, `/vendor`, `/jodoh`, `/game`, `/iklan`, `/affiliate`, `/analisa-bisnis`, `/kerja`, `/jadwal`, `/kuliner`, `/berita`, `/komunitas`, `/kajian-islam`, dan `/laporan-sandi`.
-- `sitemap.xml` pada branch `main` repository hanya memuat homepage, sementara pemilik telah melaporkan sitemap live berisi 19 URL. Isi sitemap live belum bisa diambil ulang untuk diverifikasi; jangan mengganti sitemap dengan tebakan.
+- `sitemap.xml` pada branch perbaikan ini telah diisi dengan homepage dan 19 path aplikasi internal yang tertaut dari homepage (20 URL total). Daftar path berasal dari source HTML repo, bukan hasil crawl HTTP live; status, canonical, dan indexability masing-masing URL tetap perlu diverifikasi.
 - README dan `src/worker.js` memberi peringatan bahwa Worker live mempunyai gate/KV dan source Worker di repo tidak boleh langsung dideploy menimpa Worker live tanpa memeriksa logika tersebut. File Worker repo yang diperiksa hanya menyajikan HTML statis dan tidak memperlihatkan implementasi route aplikasi tersebut.
 
 ## Temuan dan tindakan
@@ -24,7 +24,7 @@ Cakupan: source repository `main` dan halaman HTML portofolio yang tersimpan di 
 - konten utama unik, dapat dirender tanpa interaksi yang memerlukan login/gate;
 - halaman bukan duplikat tipis dari halaman lain.
 
-**Status:** daftar path dari source teridentifikasi, tetapi status HTTP, canonical, dan indexability belum terverifikasi dari lingkungan audit ini.
+**Status:** daftar path dari source teridentifikasi dan dimasukkan ke sitemap branch. Status HTTP, canonical, redirect, dan indexability belum terverifikasi dari lingkungan audit ini. Karena laporan sitemap live sebelumnya menyebut 19 URL, perbedaan jumlah dengan sitemap branch (20 URL) perlu dicocokkan sebelum merge.
 
 ### 2. Struktur heading dan konten
 
@@ -39,7 +39,7 @@ Hindari membuat halaman tipis hanya untuk menambah jumlah URL sitemap.
 
 ### 3. Sitemap
 
-Sitemap di repo belum sinkron dengan sitemap live yang dilaporkan memiliki 19 URL. Tidak dilakukan perubahan sitemap karena daftar URL live dan canonical per halaman belum dapat diverifikasi. Setelah daftar sitemap live diperoleh, sinkronkan file repo dengan URL canonical yang benar-benar dapat diindeks, bukan otomatis semua link.
+Sitemap branch ini memuat 20 URL (homepage + 19 path internal). Ini disusun dari tautan homepage, bukan crawl live. Sebelum merge, cocokkan dengan sitemap live yang sebelumnya dilaporkan berisi 19 URL dan keluarkan path yang tidak merespons 200, bukan canonical, noindex, atau bukan landing page yang layak diindeks.
 
 ### 4. Source Worker dan risiko deployment
 
