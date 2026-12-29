@@ -1,0 +1,12 @@
+# Portofolio Sandi Ceriadi (SANDIC)
+# Tanpa account_id, secret, env, atau kredensial.
+name = "sandic-portofolio"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+
+
+
+
+
