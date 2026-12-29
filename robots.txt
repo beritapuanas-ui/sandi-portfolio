@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sandic-portofolio.beritapuanas.workers.dev/sitemap.xml
